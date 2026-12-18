@@ -9,8 +9,9 @@ description: Use when the user types a short scene, place or theme (Thai or Engl
 
 The user's saved style DNA for coloring pages, reverse-engineered from their "Plan a better you" page
 (girl with headphones at a cozy desk, cat asleep on books). The user types only a scene and, optionally,
-a detail level; this skill supplies everything else and returns one paste-ready English prompt for
-ChatGPT image generation (or any image model).
+a detail level; this skill supplies everything else and returns paste-ready English prompts for
+ChatGPT image generation (or any image model). With no level given, the user gets two prompts for the
+same scene: level 3 and level 4.
 
 **Core principle:** BASE STYLE and AVOID never change, so every page looks like the same book. The
 LEVEL block sets how dense the page is. Only the SCENE block changes from page to page.
@@ -28,7 +29,7 @@ LEVEL block sets how dense the page is. Only the SCENE block changes from page t
 
 | The user writes | Level |
 |---|---|
-| Nothing about level | 3 |
+| Nothing about level | 3 and 4 (two prompts, see below) |
 | `ระดับ N`, `เลเวล N`, `lv N`, `level N`, or a lone digit 1–4 after the scene | N |
 | `cozy` · `detailed` · `maximalist` · `extreme` | 1 · 2 · 3 · 4 |
 | `เด็ก`, `ง่าย` | 1 |
@@ -52,10 +53,11 @@ LEVEL block sets how dense the page is. Only the SCENE block changes from page t
 When the user wrote the sign text in Thai, add one more Thai line after the code block saying that image
 models often misspell Thai letters, so check the text after generating.
 
-**For `ทุกระดับ`:** make four prompts for the same scene, from level 1 to level 4. Choose the scene once
-at level 4 (character, pet, sign, 8–10 decor items, 15–20 foreground objects, 15–20 hidden items), then
-for each lower level keep the same character, pet and sign and use the first N items of each list, per
-the level table. This way the four pages differ only in density.
+**When one scene gets several levels** (no level given → levels 3 and 4; `ทุกระดับ` → levels 1 to 4):
+choose the scene once at the highest level (character, pet, sign, and full item lists at that level's
+counts), then for each lower level keep the same character, pet and sign and use the first N items of
+each list, per the level table. Output the prompts from the lowest level to the highest. This way the
+pages differ only in density.
 
 ## BASE STYLE (copy verbatim)
 
@@ -119,7 +121,7 @@ Avoid: shading, grayscale, gradients, any color, cross-hatching, sketchy or roug
 
 ## Example
 
-Input: `ร้านกาแฟ` (no level given, so level 3)
+Input: `ร้านกาแฟ ระดับ 3`
 
 ระดับ: 3 Maximalist · ตัวละคร: สาวผมมวยสองข้าง ใส่ผ้ากันเปื้อนลายเดซี่ · สัตว์: แมวขาวนอนบนกระสอบเมล็ดกาแฟ · ข้อความ: "But first, coffee"
 

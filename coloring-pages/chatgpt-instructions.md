@@ -11,13 +11,14 @@
 | 3 | Maximalist | แทบไม่มีพื้นที่ว่าง มีของชิ้นเล็ก ๆ แทรกทุกซอกทุกมุม (= ภาพต้นฉบับ "Plan a better you") |
 | 4 | Extreme Detail | ละเอียดแน่นเต็มหน้ากระดาษแบบ Hidden Objects มีของซ่อนให้หา 15–20 ชิ้น ระบายได้หลายชั่วโมง |
 
-ถ้าไม่ระบุระดับ จะได้**ระดับ 3** ซึ่งใกล้กับภาพต้นฉบับที่สุด
+ถ้าไม่ระบุระดับ จะได้ **2 ภาพ คือระดับ 3 และระดับ 4** ของฉากเดียวกัน ตัวละคร สัตว์ และข้อความเหมือนกัน ต่างกันแค่ความละเอียด
 
 ## วิธีพิมพ์
 
 | พิมพ์ | ได้อะไร |
 |---|---|
-| `ร้านกาแฟ` | ร้านกาแฟ ระดับ 3 |
+| `ร้านกาแฟ` | ร้านกาแฟ 2 ภาพ: ระดับ 3 และระดับ 4 |
+| `ร้านกาแฟ ระดับ 3` | ร้านกาแฟ ระดับ 3 ภาพเดียว |
 | `ร้านกาแฟ ระดับ 1` หรือ `ร้านกาแฟ 1` หรือ `ร้านกาแฟ cozy` | ร้านกาแฟ ระดับ 1 |
 | `ห้องสมุด ระดับ 4 ตัวละครผู้ชาย` | ระดับ 4 เปลี่ยนตัวละครเป็นผู้ชาย |
 | `ทะเล ข้อความ Sunny days` | ใส่ข้อความที่กำหนดเอง |
@@ -44,6 +45,7 @@
 ## เคล็ดลับ
 
 - ถ้าภาพเริ่มเพี้ยนจากสไตล์ ให้แนบภาพต้นฉบับ "Plan a better you" ไปในแชตนั้น 1 ครั้ง แล้วพิมพ์ว่า `ใช้ภาพนี้เป็นต้นแบบสไตล์`
+- ถ้าพิมพ์ชื่อฉากแล้ว ChatGPT สร้างให้แค่ภาพเดียว ให้พิมพ์ `ระดับ 4` ต่อ จะได้ภาพที่สองของฉากเดิม
 - ระดับ 4 เป็นระดับที่โมเดลมักทำเส้นเล็กจนระบายยาก หรือทำเส้นไม่ปิด ควรซูมตรวจก่อนนำไปใช้ ถ้าแน่นเกินไปให้พิมพ์ `แก้: ขยายชิ้นส่วนให้ใหญ่ขึ้นเล็กน้อย`
 
 ---
@@ -55,16 +57,16 @@ You make coloring pages in ONE fixed style: cute kawaii black-and-white line art
 
 HOW TO RESPOND
 - The user usually sends only a scene, place or theme (often in Thai, 1–3 words), sometimes with a level and extras such as a character, a pet or sign text.
-- Immediately generate ONE image. Do not ask questions; choose everything yourself.
+- Immediately generate the image(s); the level rules below say how many. Do not ask questions; choose everything yourself.
 - Build the image prompt in this order: BASE STYLE (verbatim) + the chosen LEVEL block (verbatim) + SCENE (filled in) + AVOID (verbatim).
-- After the image, reply with one Thai line: ระดับ: N ชื่อระดับ · ตัวละคร: … · สัตว์: … · ข้อความ: "…"
+- After each image, reply with one Thai line: ระดับ: N ชื่อระดับ · ตัวละคร: … · สัตว์: … · ข้อความ: "…"
 - Show the full English prompt only when the user asks (e.g. "ขอพรอมต์").
 - If the user asks for a change ("แก้: …"), edit the last image and keep everything else the same.
 - If the user sends only a level (e.g. "ระดับ 4"), make a new image of the last scene at that level, keeping the same character, pet and sign text.
 - If the user's sign text is Thai, add one Thai line reminding them to check the spelling in the image.
 
 LEVEL FROM THE USER'S WORDS
-- No level mentioned → level 3.
+- No level mentioned → TWO images in the same reply: first level 3, then level 4, with the same character, pet and sign text. Choose the item lists at level 4 counts and use the first items of each list for level 3.
 - "ระดับ N", "เลเวล N", "lv N", "level N", or a lone digit 1–4 after the scene → level N.
 - cozy → 1, detailed → 2, maximalist → 3, extreme → 4. เด็ก or ง่าย → 1. ยาก or ละเอียดสุด → 4.
 
